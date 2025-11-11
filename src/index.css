@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Bhuviona Brand Colors */
+    --brand-teal: 180 74% 23%;        /* #0d6e6e - Aqua Deep Teal */
+    --brand-gold: 43 65% 53%;         /* #d4af37 - Radiant Jupiter Gold */
+    --brand-light: 60 20% 96%;        /* #f6f6f4 - Light background */
+    --brand-white: 0 0% 96%;          /* #F4F6F6 - Off-white for text */
+    
+    /* Semantic tokens */
+    --background: 60 20% 96%;
+    --foreground: 180 74% 23%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 180 74% 23%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 180 74% 23%;
+
+    --primary: 180 74% 23%;
+    --primary-foreground: 0 0% 96%;
+
+    --secondary: 43 65% 53%;
+    --secondary-foreground: 180 74% 23%;
+
+    --muted: 180 20% 90%;
+    --muted-foreground: 180 30% 40%;
+
+    --accent: 43 65% 53%;
+    --accent-foreground: 180 74% 23%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 96%;
+
+    --border: 180 20% 85%;
+    --input: 180 20% 85%;
+    --ring: 43 65% 53%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --gradient-teal-gold: linear-gradient(135deg, hsl(180 74% 23%), hsl(43 65% 53%));
+    --gradient-soft: linear-gradient(180deg, hsl(60 20% 96%), hsl(0 0% 100%));
+    --shadow-soft: 0 10px 40px -10px hsl(180 74% 23% / 0.15);
+    --shadow-glow: 0 0 30px hsl(43 65% 53% / 0.25);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 180 74% 8%;
+    --foreground: 0 0% 96%;
+
+    --card: 180 50% 12%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 180 50% 12%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 43 65% 53%;
+    --primary-foreground: 180 74% 8%;
+
+    --secondary: 180 40% 20%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 180 40% 20%;
+    --muted-foreground: 180 20% 65%;
+
+    --accent: 43 65% 53%;
+    --accent-foreground: 180 74% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 96%;
+
+    --border: 180 40% 20%;
+    --input: 180 40% 20%;
+    --ring: 43 65% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .btn-glow {
+    @apply relative overflow-hidden;
+  }
+  
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 transition-opacity duration-300;
+  }
+  
+  .btn-glow:hover::before {
+    @apply opacity-20;
+  }
+
+  .logo-spin {
+    animation: gentle-spin 20s linear infinite;
+  }
+
+  @keyframes gentle-spin {
+    from {
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(180deg) scale(1.05);
+    }
+    to {
+      transform: rotate(360deg) scale(1);
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .section-padding {
+    @apply py-20 px-6 md:px-12 lg:px-20;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+}
